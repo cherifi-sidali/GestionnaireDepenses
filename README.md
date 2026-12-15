@@ -505,3 +505,11 @@ Le fragment *RID override* recommandé par le cours a été ajouté dans le `.cs
 | Self-contained : activé ou non ? | Activé, pour que l'application démarre sur un PC sans le runtime Windows App SDK |
 | Différence entre Debug (F5) et Release publiée ? | Debug sert à développer dans Visual Studio ; la version Release publiée est un dossier avec un `.exe` qui tourne sans Visual Studio |
 
+### Difficultés rencontrées et solutions
+
+| Difficulté | Cause | Solution |
+|------------|-------|----------|
+| Clic droit → Publish grisé dans Visual Studio | Le projet est en `WindowsPackageType = None` (non empaqueté) | Publication avec le terminal (`dotnet publish`), comme le recommande le cours |
+| Le `.exe` publié est bloqué par Windows sur mon PC | L'application n'est pas signée numériquement et **Smart App Control** de Windows bloque les applications non signées (pas de case « Débloquer » dans les propriétés) | Nous n'avons pas désactivé cette protection. La version **Release** a été lancée depuis Visual Studio (configuration Release, Windows Machine), et le dossier `publish` complet peut être copié et lancé sur un autre poste (ex. PC du collège) |
+| Avertissements NU1903 pendant la publication | Le paquet `SQLitePCLRaw` 2.1.11 a une vulnérabilité connue | Pas bloquant pour la démo ; amélioration future : mettre à jour le paquet |
+| Avertissements CS8622 pendant la compilation | Anciennes pages restées à la racine du projet (non utilisées) | Pas bloquant ; nettoyage prévu après la démo |

@@ -453,3 +453,55 @@ L'utilisateur peut maintenant :
 4. Modifier une dépense existante.
 5. Supprimer une dépense après confirmation.
 6. Retrouver tous ces changements après avoir fermé et rouvert l'application.
+
+---
+
+# 🚀 Semaine 6 - Finalisation et déploiement (Module 10)
+
+Le module 10 a été divisé en trois tâches : plan de tests et corrections, vérification de l'ergonomie, puis publication pour Windows et présentation.
+Cette partie documente la **Tâche 3**, réalisée par **Hiba Naïli** (branche `module10-publication`).
+
+## 📦 Tâche 3 - Publication pour Windows et présentation
+
+### Publication (méthode A : terminal)
+
+Le projet utilise `WindowsPackageType = None` (application non empaquetée). C'est pour ça que **clic droit → Publish est grisé** dans Visual Studio : c'est normal. On publie donc avec le terminal.
+
+1. Dans Visual Studio : clic droit sur le projet → **Open in Terminal** (dans le dossier qui contient `GestionnaireDepenses.csproj`).
+2. Lancer la commande (projet en **.NET 10**, donc `win-x64`) :
+
+```bash
+dotnet publish -f net10.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true
+```
+
+3. Le dossier publié se trouve ici :
+
+```
+bin\Release\net10.0-windows10.0.19041.0\win-x64\publish\
+```
+
+4. Fermer Visual Studio, ouvrir le dossier `publish` et double-cliquer sur `GestionnaireDepenses.exe`.
+5. Copier **tout le dossier** `publish` (pas seulement le `.exe`) sur une clé USB ou un autre PC, puis relancer le `.exe`.
+
+Le fragment *RID override* recommandé par le cours a été ajouté dans le `.csproj`.
+
+**Self-contained :** nous avons activé `WindowsAppSDKSelfContained=true` pour que l'application démarre aussi sur un PC qui n'a pas le Windows App SDK installé. Le dossier est plus lourd, mais il dépend moins de la machine cible.
+
+### Script de démo (5 minutes maximum)
+
+1. **Contexte (30 s)** : « Une application pour suivre ses dépenses personnelles sur son PC. »
+2. **Tableau de bord** : montrer le total et le nombre de transactions.
+3. **Liste** : rechercher « Essence », puis filtrer par catégorie.
+4. **Créer** : Ajouter une dépense → la voir dans la liste → le total change.
+5. **Corriger** : ouvrir le détail → Modifier → Enregistrer, puis Supprimer avec confirmation.
+6. **Livraison** : montrer le dossier `publish` et lancer le `.exe` : « ce n'est plus seulement F5 ».
+
+### Preuves de compréhension
+
+| Question | Réponse |
+|----------|---------|
+| Où se trouve le dossier publish ? | `bin\Release\net10.0-windows10.0.19041.0\win-x64\publish\` |
+| Quels correctifs ergonomiques avons-nous faits ? | Texte « Cliquez » au lieu de « Double-cliquez », titre de fenêtre, bouton principal distinct, message après suppression, état liste vide |
+| Self-contained : activé ou non ? | Activé, pour que l'application démarre sur un PC sans le runtime Windows App SDK |
+| Différence entre Debug (F5) et Release publiée ? | Debug sert à développer dans Visual Studio ; la version Release publiée est un dossier avec un `.exe` qui tourne sans Visual Studio |
+
